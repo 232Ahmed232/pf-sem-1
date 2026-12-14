@@ -1,5 +1,6 @@
 #include <raylib.h>
-#include "car.hpp"
+#include "spaceship.hpp"
+#include "alien.hpp"
 
 int main()
 {
@@ -9,8 +10,9 @@ int main()
  
     
 
-    Car p1(400,400);
-    Car p2(300,300);
+    Spaceship sp;
+    Alien al;
+    
     // Game Loop
     while (WindowShouldClose() == false)
     {
@@ -18,15 +20,15 @@ int main()
 
         // 1. Updating Positions And E handling
 
-        p1.update();
+        
         
 
         // 2. Drawing
         BeginDrawing();
-        ClearBackground(WHITE);
-        p1.Draw();
-        p2.Draw();        
-        
+        ClearBackground(BLACK);
+            
+        sp.Draw();
+        al.Draw();
 
         EndDrawing();
     }
