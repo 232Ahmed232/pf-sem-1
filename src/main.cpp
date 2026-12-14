@@ -1,6 +1,6 @@
 #include <raylib.h>
-#include "spaceship.hpp"
-#include "alien.hpp"
+#include "game.hpp"
+
 
 int main()
 {
@@ -10,8 +10,8 @@ int main()
  
     
 
-    Spaceship sp;
-    Alien al;
+    Game game;
+    
     
     // Game Loop
     while (WindowShouldClose() == false)
@@ -21,14 +21,13 @@ int main()
         // 1. Updating Positions And E handling
 
         
-        
+        game.HandleInput();
 
         // 2. Drawing
         BeginDrawing();
         ClearBackground(BLACK);
-            
-        sp.Draw();
-        al.Draw();
+        
+        game.Draw();
 
         EndDrawing();
     }

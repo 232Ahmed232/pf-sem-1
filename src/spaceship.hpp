@@ -5,6 +5,9 @@ class Spaceship{
         Spaceship();
         // ~Spaceship();
         void Draw();
+        void MoLeft();
+        void MoRight();
+
     private:
         Texture2D image;
         Vector2 position;
