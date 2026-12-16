@@ -8,6 +8,17 @@ void Game::Draw()
 {
     space.Draw();
     alien.Draw();
+
+    for(auto& laser:space.laser){
+        laser.draw();
+    }
+
+    
+
+  
+    
+    
+    
 }
 
 void Game::HandleInput()
@@ -20,6 +31,18 @@ void Game::HandleInput()
     {
         space.MoRight();
     }
+    if (IsKeyPressed(KEY_SPACE))
+    {
+        space.FireLaser();
+    }
     
     
+    
+}
+
+void Game::Update()
+{
+    for(auto& laser:space.laser){
+        laser.update();
+    }
 }

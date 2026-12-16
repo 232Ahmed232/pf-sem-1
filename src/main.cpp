@@ -2,6 +2,8 @@
 #include "game.hpp"
 
 
+
+
 int main()
 {
 
@@ -22,6 +24,8 @@ int main()
 
         
         game.HandleInput();
+
+        game.Update();
 
         // 2. Drawing
         BeginDrawing();
