@@ -1,10 +1,10 @@
 #include "alien.hpp"
 
-Alien::Alien()
+Alien::Alien(Vector2 position)
 {
-    image = LoadTexture("Graphics/alien_1.png");
-    position.x = 400;
-    position.y = 400;
+    this->position = position;
+    image = LoadTexture("Graphics/alien_3.png");
+    
 }
 
 void Alien::Draw(){

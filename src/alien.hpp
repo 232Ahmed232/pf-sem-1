@@ -3,9 +3,10 @@
 
 class Alien{
     public:
-        Alien();
+        Alien(Vector2 position);
         void Draw();
-    private:
         Texture2D image;
         Vector2 position;
+    private:
+        
 };

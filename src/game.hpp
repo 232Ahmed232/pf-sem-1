@@ -3,6 +3,7 @@
 #include "alien.hpp"
 #include "raylib.h"
 
+
 class Game{
     public:
         Game();
@@ -13,6 +14,11 @@ class Game{
     private:
         std::vector<Laser> spacelasers;
 
+        
+
+        std::vector<Alien> aliens;
+        std::vector<Alien> createAliens();
+
         Spaceship space;
-        Alien alien;
+        
 };

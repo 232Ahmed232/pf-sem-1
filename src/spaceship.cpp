@@ -37,7 +37,7 @@ void Spaceship::FireLaser()
 {
     
 
-    laser.push_back(Laser({position.x + 10,position.y}));
+    laser.push_back(Laser({position.x + 15,position.y}));
     
     // if (GetTime() - lastFireTime >=0.35)
     // {

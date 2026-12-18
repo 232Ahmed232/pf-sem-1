@@ -2,15 +2,19 @@
 
 Game::Game()
 {
+    this->aliens = createAliens();
 }
 
 void Game::Draw()
 {
     space.Draw();
-    alien.Draw();
-
+    
     for(auto& laser:space.laser){
         laser.draw();
+    }
+
+    for(auto& alien:aliens){
+        alien.Draw();
     }
 
     
@@ -45,4 +49,25 @@ void Game::Update()
     for(auto& laser:space.laser){
         laser.update();
     }
+}
+
+
+
+std::vector<Alien> Game::createAliens()
+{
+    std::vector<Alien> aliens;
+    for (int row = 0; row < 5; row++)
+    {
+        for (int col = 0; col < 11; col++)
+        {
+            float x = 80 + col * 55;
+            float y = 80 + row * 55;
+            
+            Vector2 position = {x,y};
+            aliens.push_back(Alien(position));
+        }
+        
+    }
+    
+    return aliens;
 }
