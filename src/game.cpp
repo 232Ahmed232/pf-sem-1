@@ -4,6 +4,7 @@ Game::Game()
 {
     this->aliens = createAliens();
     aliendirection = 1;
+    alienlastTimeFired = 0.0;
 }
 
 void Game::Draw()
@@ -17,6 +18,12 @@ void Game::Draw()
     for(auto& alien:aliens){
         alien.Draw();
     }
+
+    for(auto& alienlaser:Alienlasers){
+        alienlaser.draw();
+    }
+
+    
 
     
 
@@ -50,6 +57,12 @@ void Game::Update()
     for(auto& laser:space.laser){
         laser.update();
     }
+    for(auto& alienlaser:Alienlasers){
+        alienlaser.update();
+    }
+
+    alienShouldLaser();
+
     MoAliens();
 }
 
@@ -70,6 +83,8 @@ void Game::MoAliens()
         alien.Update(aliendirection);
         
     }
+
+    
 }
 
 
@@ -91,6 +106,22 @@ std::vector<Alien> Game::createAliens()
     }
     
     return aliens;
+}
+
+
+void Game::alienShouldLaser(){
+
+    double currentTime = GetTime();
+    if (currentTime - alienlastTimeFired >= 0.55 && !aliens.empty())
+    {
+        
+    
+    
+        int random= GetRandomValue(0,aliens.size() -1);
+        Alien &ali = aliens[random];
+        Alienlasers.push_back(Alienlaser({ali.position.x,ali.position.y}));
+        alienlastTimeFired = GetTime();
+    }
 }
 
 
