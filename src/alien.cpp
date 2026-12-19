@@ -10,3 +10,7 @@ Alien::Alien(Vector2 position)
 void Alien::Draw(){
     DrawTextureEx(image, position, 1, 1, WHITE);
 }
+
+void Alien::Update(int direction) {
+    position.x += direction;
+}

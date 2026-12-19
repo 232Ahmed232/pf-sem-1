@@ -3,6 +3,7 @@
 Game::Game()
 {
     this->aliens = createAliens();
+    aliendirection = 1;
 }
 
 void Game::Draw()
@@ -49,6 +50,26 @@ void Game::Update()
     for(auto& laser:space.laser){
         laser.update();
     }
+    MoAliens();
+}
+
+
+void Game::MoAliens()
+{
+    
+    for(auto& alien:aliens){
+        if (alien.position.x + alien.image.width > GetScreenWidth())
+        {
+            aliendirection = -1;
+        }
+        if (alien.position.x + alien.image.width < 5)
+        {
+            aliendirection = 1;
+        }
+        
+        alien.Update(aliendirection);
+        
+    }
 }
 
 
@@ -71,3 +92,5 @@ std::vector<Alien> Game::createAliens()
     
     return aliens;
 }
+
+

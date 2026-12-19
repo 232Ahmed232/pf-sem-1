@@ -5,6 +5,7 @@ class Alien{
     public:
         Alien(Vector2 position);
         void Draw();
+        void Update(int direction);
         Texture2D image;
         Vector2 position;
     private:
