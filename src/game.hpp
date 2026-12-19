@@ -3,6 +3,7 @@
 #include "alien.hpp"
 #include "alienLazer.hpp"
 #include "raylib.h"
+#include <iostream>
 
 
 class Game{
@@ -15,6 +16,9 @@ class Game{
         void alienShouldLaser();
         void CheckForCollision();
         void DeleteLaser();
+        void GameDone();
+        bool run;
+        int Life = 3;
 
     private:
         std::vector<Laser> spacelasers;
@@ -30,5 +34,6 @@ class Game{
 
         Spaceship space;
         int aliendirection = 1;
+        
         
 };

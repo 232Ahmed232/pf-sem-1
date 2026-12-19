@@ -8,9 +8,11 @@ class Alienlaser {
         void update();
         void draw();
         Rectangle getReact();
+        bool alienAct = true;
     
     private:
         Vector2 position;
+        
         
        
 };

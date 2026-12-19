@@ -5,11 +5,21 @@ Game::Game()
     this->aliens = createAliens();
     aliendirection = 1;
     alienlastTimeFired = 0.0;
+    run = true;
 }
 
 void Game::Draw()
 {
     space.Draw();
+
+    DrawText(TextFormat("%i",Life), 190,20,60,WHITE);
+    DrawText("Lifes:", 20,20,60,WHITE);
+
+    if (Life == 0 )
+    {
+        DrawText("Game End",400,400,80,WHITE);
+    }
+    
     
     for(auto& laser:space.laser){
         laser.draw();
@@ -35,18 +45,24 @@ void Game::Draw()
 
 void Game::HandleInput()
 {
-    if (IsKeyDown(KEY_LEFT))
+    if (run)
     {
-        space.MoLeft();
-    }
-    if (IsKeyDown(KEY_RIGHT))
-    {
-        space.MoRight();
-    }
-    if (IsKeyPressed(KEY_SPACE))
-    {
-        space.FireLaser();
-    }
+        /* code */
+    
+    
+        if (IsKeyDown(KEY_LEFT))
+        {
+            space.MoLeft();
+        }
+        if (IsKeyDown(KEY_RIGHT))
+        {
+            space.MoRight();
+        }
+        if (IsKeyPressed(KEY_SPACE))
+        {
+            space.FireLaser();
+        }
+}
     
     
     
@@ -54,20 +70,27 @@ void Game::HandleInput()
 
 void Game::Update()
 {
-    for(auto& laser:space.laser){
-        laser.update();
-    }
-    for(auto& alienlaser:Alienlasers){
-        alienlaser.update();
-    }
+    if (run)
+    {
+        /* code */
+    
+    
+        for(auto& laser:space.laser){
+            laser.update();
+        }
+        for(auto& alienlaser:Alienlasers){
+            alienlaser.update();
+        }
 
-    DeleteLaser();
+        DeleteLaser();
 
-    alienShouldLaser();
+        alienShouldLaser();
 
-    MoAliens();
+        MoAliens();
 
-    CheckForCollision();
+        CheckForCollision();
+
+}
 }
 
 
@@ -148,6 +171,23 @@ void Game::CheckForCollision()
         }
         
     }
+
+    //Alien Laser on space ship
+
+    for(auto& alienLaserAttack:Alienlasers){
+        if (CheckCollisionRecs(alienLaserAttack.getReact(),space.getReact()))
+        {
+            alienLaserAttack.alienAct=false;
+            Life--;
+            if (Life==0)
+            {
+                GameDone();
+            }
+            
+        }
+        
+    }
+
 }
 
 void Game::DeleteLaser()
@@ -162,4 +202,19 @@ void Game::DeleteLaser()
         
     }
 
+    for(auto laser= Alienlasers.begin() ; laser!=Alienlasers.end();){
+        if (laser->alienAct == false)
+        {
+            Alienlasers.erase(laser);
+        }else{
+            laser++;
+        }
+        
+    }
+
+}
+
+void Game::GameDone()
+{
+    run = false;
 }
