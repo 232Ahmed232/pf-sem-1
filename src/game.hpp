@@ -13,6 +13,8 @@ class Game{
         void Update();
         void MoAliens();
         void alienShouldLaser();
+        void CheckForCollision();
+        void DeleteLaser();
 
     private:
         std::vector<Laser> spacelasers;

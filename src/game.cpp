@@ -61,9 +61,13 @@ void Game::Update()
         alienlaser.update();
     }
 
+    DeleteLaser();
+
     alienShouldLaser();
 
     MoAliens();
+
+    CheckForCollision();
 }
 
 
@@ -124,4 +128,38 @@ void Game::alienShouldLaser(){
     }
 }
 
+void Game::CheckForCollision()
+{
+    //SpaceShip Laser Attack To Aliens
 
+    for(auto& spaceshipLaser:space.laser){
+        auto it = aliens.begin();
+        while (it != aliens.end())
+        {
+            if (CheckCollisionRecs(it->getReact(),spaceshipLaser.getReact()))
+            {
+                aliens.erase(it);
+                spaceshipLaser.act = false;
+                
+            }else{
+                it++;
+            }
+            
+        }
+        
+    }
+}
+
+void Game::DeleteLaser()
+{
+    for(auto laser= space.laser.begin() ; laser!=space.laser.end();){
+        if (laser->act == false)
+        {
+            space.laser.erase(laser);
+        }else{
+            laser++;
+        }
+        
+    }
+
+}

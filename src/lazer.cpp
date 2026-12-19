@@ -2,12 +2,18 @@
 
 Laser::Laser(Vector2 position){
     this->position = position;
+    this->act = true;
 }
 
 void Laser::draw(){
    
     DrawRectangle(position.x,position.y,4,15,{243,216,62,200});
         
+}
+
+void Laser::Unload()
+{
+
 }
 
 void Laser::update(){

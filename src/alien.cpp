@@ -14,3 +14,13 @@ void Alien::Draw(){
 void Alien::Update(int direction) {
     position.x += direction;
 }
+
+Rectangle Alien::getReact()
+{
+    return {
+        position.x,
+        position.y,
+        float(image.width),
+        float(image.height)
+    };
+}

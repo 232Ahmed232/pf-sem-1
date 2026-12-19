@@ -6,6 +6,7 @@ class Alien{
         Alien(Vector2 position);
         void Draw();
         void Update(int direction);
+        Rectangle getReact();
         Texture2D image;
         Vector2 position;
     private:

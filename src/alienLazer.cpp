@@ -14,3 +14,13 @@ void Alienlaser::draw(){
 void Alienlaser::update(){
     position.y+=5;
 }
+
+Rectangle Alienlaser::getReact(){
+    Rectangle react;
+    react.x = position.x;
+    react.y = position.y;
+    react.height =  15;
+    react.width = 4;
+
+    return react;
+}
