@@ -8,11 +8,11 @@ Alienlaser::Alienlaser(Vector2 position)
 }
 
 void Alienlaser::draw(){
-    DrawRectangle(position.x,position.y,4,15,{160,62,162,200});
+    DrawRectangle(position.x,position.y,4,15,{173, 216, 230, 100});
 }
 
 void Alienlaser::update(){
-    position.y+=5;
+    position.y+=4;
 }
 
 Rectangle Alienlaser::getReact(){

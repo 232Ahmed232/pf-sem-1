@@ -3,11 +3,13 @@
 Laser::Laser(Vector2 position){
     this->position = position;
     this->act = true;
+    this->image = LoadTexture("Graphics/bullet.png");
 }
 
 void Laser::draw(){
    
-    DrawRectangle(position.x,position.y,4,15,{243,216,62,200});
+    // DrawRectangle(position.x,position.y,4,15,{243,216,62,200});
+    DrawTextureEx(image, position, 0.0f, 0.2f, WHITE);
         
 }
 

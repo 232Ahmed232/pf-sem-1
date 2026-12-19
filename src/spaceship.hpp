@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "lazer.hpp"
+#include "iostream"
 #include <vector>
 
 class Spaceship{

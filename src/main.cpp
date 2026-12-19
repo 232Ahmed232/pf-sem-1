@@ -7,7 +7,7 @@
 int main()
 {
 
-    InitWindow(800, 800, "My First raylib Game");
+    InitWindow(800, 800, "Space Inader");
     SetTargetFPS(120);
  
     

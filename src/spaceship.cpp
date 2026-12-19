@@ -4,13 +4,18 @@
 Spaceship::Spaceship()
 {
     image = LoadTexture("Graphics/spaceship.png");
-    position.y = GetScreenHeight() - image.height*2;
-    position.x = GetScreenWidth() - (image.width+10);
+    position.y = GetScreenHeight() -200;
+    position.x = GetScreenWidth() - (image.width*0.5+10);
     lastFireTime = 0.0;
 }
 
 void Spaceship::Draw(){
-    DrawTextureEx(image, position, 1, 1, WHITE);
+    if (image.id == 0 )
+    {
+        std::cout<<"Load Failed";
+    }
+    
+    DrawTextureEx(image, position, 0.0f, 0.1f, WHITE);
 }
 
 void Spaceship::MoLeft()
@@ -51,5 +56,5 @@ void Spaceship::FireLaser()
 }
 
 Rectangle Spaceship::getReact(){
-    return {position.x,position.y,float(image.width),float(image.height)};
+    return {position.x,position.y,50,20};
 }

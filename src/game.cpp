@@ -17,8 +17,13 @@ void Game::Draw()
 
     if (Life == 0 )
     {
-        DrawText("Game End",400,400,80,WHITE);
+        DrawText("Game Lost",400,400,80,WHITE);
     }
+    if (aliens.empty())
+    {
+        DrawText("Game Won",400,400,80,WHITE);
+    }
+    
     
     
     for(auto& laser:space.laser){
@@ -72,7 +77,7 @@ void Game::Update()
 {
     if (run)
     {
-        /* code */
+        
     
     
         for(auto& laser:space.laser){
@@ -98,11 +103,11 @@ void Game::MoAliens()
 {
     
     for(auto& alien:aliens){
-        if (alien.position.x + alien.image.width > GetScreenWidth())
+        if (alien.position.x + 50 > GetScreenWidth())
         {
             aliendirection = -1;
         }
-        if (alien.position.x + alien.image.width < 5)
+        if (alien.position.x + 10 < 5)
         {
             aliendirection = 1;
         }
@@ -139,12 +144,12 @@ std::vector<Alien> Game::createAliens()
 void Game::alienShouldLaser(){
 
     double currentTime = GetTime();
-    if (currentTime - alienlastTimeFired >= 0.55 && !aliens.empty())
+    if (currentTime - alienlastTimeFired >= 0.75 && !aliens.empty())
     {
         
     
-    
-        int random= GetRandomValue(0,aliens.size() -1);
+
+        int random = GetRandomValue(0,aliens.size() -1);
         Alien &ali = aliens[random];
         Alienlasers.push_back(Alienlaser({ali.position.x,ali.position.y}));
         alienlastTimeFired = GetTime();
@@ -155,12 +160,15 @@ void Game::CheckForCollision()
 {
     //SpaceShip Laser Attack To Aliens
 
+    
+    
     for(auto& spaceshipLaser:space.laser){
         auto it = aliens.begin();
         while (it != aliens.end())
         {
             if (CheckCollisionRecs(it->getReact(),spaceshipLaser.getReact()))
             {
+
                 aliens.erase(it);
                 spaceshipLaser.act = false;
                 
