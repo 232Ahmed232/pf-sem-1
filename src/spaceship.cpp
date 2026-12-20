@@ -42,7 +42,7 @@ void Spaceship::FireLaser()
 {
     
 
-    laser.push_back(Laser({position.x + 15,position.y}));
+    laser.push_back(Laser({position.x + 35,position.y}));
     
     // if (GetTime() - lastFireTime >=0.35)
     // {
@@ -56,5 +56,5 @@ void Spaceship::FireLaser()
 }
 
 Rectangle Spaceship::getReact(){
-    return {position.x,position.y,50,20};
+    return {position.x,position.y,60,20};
 }

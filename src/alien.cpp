@@ -8,7 +8,7 @@ Alien::Alien(Vector2 position)
 }
 
 void Alien::Draw(){
-    DrawTextureEx(image, position, 1, 1.3, WHITE);
+    DrawTextureEx(image, position, 1, 1.5, WHITE);
 }
 
 void Alien::Update(int direction) {

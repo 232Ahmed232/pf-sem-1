@@ -17,11 +17,11 @@ void Game::Draw()
 
     if (Life == 0 )
     {
-        DrawText("Game Lost",400,400,80,WHITE);
+        DrawText("Game Lost",400,400,80,RED);
     }
     if (aliens.empty())
     {
-        DrawText("Game Won",400,400,80,WHITE);
+        DrawText("Game Won",400,400,80,GREEN);
     }
     
     
@@ -128,7 +128,7 @@ std::vector<Alien> Game::createAliens()
     {
         for (int col = 0; col < 11; col++)
         {
-            float x = 80 + col * 55;
+            float x = 95 + col * 70;
             float y = 80 + row * 55;
             
             Vector2 position = {x,y};
