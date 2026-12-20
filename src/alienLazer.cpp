@@ -3,12 +3,14 @@
 Alienlaser::Alienlaser(Vector2 position)
 {
     this->position = position;
+    this->image = LoadTexture("Graphics/AlienLaser.png");
     
     
 }
 
 void Alienlaser::draw(){
-    DrawRectangle(position.x,position.y,4,15,{173, 216, 230, 100});
+    // DrawRectangle(position.x,position.y,4,15,{173, 216, 230, 100});
+    DrawTextureEx(image, position, 0.0f, 0.05f, WHITE);
 }
 
 void Alienlaser::update(){
