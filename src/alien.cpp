@@ -13,6 +13,8 @@ void Alien::Draw(){
 
 void Alien::Update(int direction) {
     position.x += direction;
+    
+    
 }
 
 Rectangle Alien::getReact()

@@ -3,7 +3,7 @@
 Laser::Laser(Vector2 position){
     this->position = position;
     this->act = true;
-    this->image = LoadTexture("Graphics/bullet.png");
+    image = LoadTexture("Graphics/bullet.png");
 }
 
 void Laser::draw(){
@@ -13,13 +13,15 @@ void Laser::draw(){
         
 }
 
-void Laser::Unload()
-{
 
-}
 
 void Laser::update(){
     position.y-=5;
+    if(act) {
+        if(position.y > GetScreenHeight() - 100 || position.y < 25) {
+            act = false;
+        }
+    }
 }
 
 Rectangle Laser::getReact(){

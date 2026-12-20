@@ -7,7 +7,7 @@ class Laser {
         // ~Laser();
         void update();
         void draw();
-        void Unload();
+        
         Rectangle getReact();
         bool act;
     

@@ -15,6 +15,7 @@ class Alienlaser {
         Texture2D image;
         
         
+        
        
 };
 

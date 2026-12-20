@@ -8,7 +8,7 @@ int main()
 {
 
     InitWindow(800, 800, "Space Inader");
-    SetTargetFPS(120);
+    SetTargetFPS(60);
  
     Texture2D bg = LoadTexture("Graphics/space.png");
 
@@ -37,6 +37,7 @@ int main()
         EndDrawing();
     }
 
+    UnloadTexture(bg);
 
     CloseWindow();
     return 0;
